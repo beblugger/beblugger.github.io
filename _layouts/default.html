@@ -8,30 +8,38 @@
 </head>
 <body>
   <div class="site-shell">
-    <header class="site-header">
-      <div class="site-header-inner">
-        <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <aside class="site-sidebar" aria-label="站点信息与导航">
+      <div class="sidebar-sticky">
+        <div class="sidebar-identity">
+          <a class="sidebar-logo-link" href="{{ '/2024/04/22/logo-and-anime/' | relative_url }}" title="关于侧栏动画：R⁴ 正五面体投影">
+            <canvas class="sidebar-logo-canvas" data-website-logo width="240" height="240" pointRadius="11" lineWidth="3.5" aria-label="四维正五面体投影动画"></canvas>
+          </a>
+          <div class="sidebar-title-group">
+            <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+            <p class="sidebar-bio">SJTU 信息与通信工程在读。关注数值模拟、射频信号与嵌入式系统。</p>
+          </div>
+        </div>
+
         <nav class="site-nav" aria-label="主导航">
           <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>主页</a>
           <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>关于</a>
-          <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         </nav>
+
+        <footer class="sidebar-footer">
+          <a href="{{ '/2024/04/22/logo-and-anime/' | relative_url }}">R⁴ 正五面体投影</a>
+          <span aria-hidden="true">·</span>
+          <a href="mailto:{{ site.email }}">Email</a>
+        </footer>
       </div>
-    </header>
+    </aside>
 
     <main class="site-main">
       {{ content }}
     </main>
-
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <span>{{ site.title }}</span>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      </div>
-    </footer>
   </div>
+
+  <script type="module" src="{{ '/assets/js/drawWebsiteLogo.js' | relative_url }}"></script>
 </body>
 </html>
